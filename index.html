@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tasky — Your Daily Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span class="brand-name">Tasky</span>
+    </div>
+
+    <nav class="filters">
+      <button class="filter-btn active" data-filter="all">
+        <span class="filter-icon">◈</span> All Tasks
+      </button>
+      <button class="filter-btn" data-filter="active">
+        <span class="filter-icon">○</span> Active
+      </button>
+      <button class="filter-btn" data-filter="completed">
+        <span class="filter-icon">●</span> Completed
+      </button>
+    </nav>
+
+    <div class="stats-panel">
+      <div class="stat">
+        <span class="stat-num" id="total-count">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" id="done-count">0</span>
+        <span class="stat-label">Done</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Progress</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <button class="clear-btn" id="clear-completed">Clear Completed</button>
+  </aside>
+
+  <main class="main">
+    <header class="main-header">
+      <div class="date-chip" id="date-chip"></div>
+      <h1 class="headline">What's on your<br><em>plate today?</em></h1>
+    </header>
+
+    <div class="input-zone">
+      <div class="input-row">
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="Add a new task…"
+          maxlength="120"
+          autocomplete="off"
+        />
+        <div class="priority-wrap">
+          <select id="priority-select" class="priority-select" title="Set priority">
+            <option value="low">🟢 Low</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="high">🔴 High</option>
+          </select>
+        </div>
+        <button class="add-btn" id="add-btn" title="Add task">
+          <span class="plus-icon">+</span>
+        </button>
+      </div>
+      <div class="char-counter"><span id="char-left">120</span> chars left</div>
+    </div>
+
+    <section class="task-section">
+      <div class="section-meta">
+        <span class="section-title" id="section-label">All Tasks</span>
+        <span class="task-count-badge" id="task-count-badge">0 tasks</span>
+      </div>
+
+      <ul class="task-list" id="task-list">
+        <!-- tasks render here -->
+      </ul>
+
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">✧</div>
+        <p>Nothing here yet.<br>Add your first task above!</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
